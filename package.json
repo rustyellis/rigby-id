@@ -1,0 +1,1 @@
+{"dependencies":{"@astrojs/sitemap":"^3.2.0","astro":"^5.12.0"},"description":"Rigby.id — an independent town guide for Rigby and the greater Rigby area, Idaho. Built with Astro.","engines":{"node":">=20"},"name":"rigby-id","private":true,"scripts":{"build":"astro build","dev":"astro dev","preview":"astro preview"},"type":"module","version":"1.0.0"}

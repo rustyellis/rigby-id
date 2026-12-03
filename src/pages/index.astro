@@ -1,0 +1,144 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const allNews = await getCollection('news');
+const latestNews = allNews
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+---
+
+<Layout
+  title="Rigby.id"
+  description="Rigby, Idaho and the greater Rigby area: schools, restaurants, history, things to do, and local news for Rigby and the surrounding Rigby-address communities."
+>
+  <div class="hero">
+    <img
+      src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1800&auto=format&fit=crop"
+      alt="Open farmland outside Rigby, Idaho"
+      fetchpriority="high"
+    />
+    <div class="hero-text">
+      <div class="wrap">
+        <p class="hero-eyebrow">Jefferson County, Idaho</p>
+        <h1>Rigby &amp; the Greater Rigby Area</h1>
+        <p>The Birthplace of Television, and the county seat of Jefferson County — 15 miles north of Idaho Falls, covering the city and the surrounding Rigby-address communities.</p>
+        <a class="button" href="/things-to-do">Explore Rigby</a>
+        <a class="button secondary" href="/news">Latest News</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="stats" role="list" aria-label="Rigby at a glance">
+      <div class="stat" role="listitem"><b>5,038</b><span>City of Rigby residents, city limits only (2020 census)</span></div>
+      <div class="stat" role="listitem"><b>~24,400</b><span>People in the 83442 Rigby-address area</span></div>
+      <div class="stat" role="listitem"><b>1884</b><span>Founded</span></div>
+      <div class="stat" role="listitem"><b>1903</b><span>Incorporated</span></div>
+      <div class="stat" role="listitem"><b>4,856 ft</b><span>Elevation</span></div>
+    </div>
+
+    <section aria-labelledby="explore">
+      <h2 id="explore">Explore Rigby</h2>
+      <div class="tiles">
+        <a class="tile" href="/history"><h3>History</h3><p>Founded in 1884, and the birthplace of television.</p></a>
+        <a class="tile" href="/schools"><h3>Schools</h3><p>Jefferson County School District 251, from South Fork to Rigby High.</p></a>
+        <a class="tile" href="/eat-drink"><h3>Eat &amp; Drink</h3><p>Local favorites in town, starting with Patty Shack and Lil&rsquo; Mike&rsquo;s.</p></a>
+        <a class="tile" href="/things-to-do"><h3>Things to Do</h3><p>Rigby Lake, the Farnsworth museum, and more.</p></a>
+        <a class="tile" href="/news"><h3>News &amp; Notices</h3><p>Local updates for Rigby and the greater Rigby area.</p></a>
+        <a class="tile" href="/live-here"><h3>Live Here</h3><p>City services inside the limits, county life outside them.</p></a>
+      </div>
+    </section>
+
+    <section aria-labelledby="beyond">
+      <h2 id="beyond">Beyond City Limits</h2>
+      <p class="lede">Rigby is bigger than the city limits. A Rigby address covers the city and the surrounding farm country — places like Labelle, Annis, Garfield, Grant, and Clark. They are Rigby for mail, for school, and for community, even though they are not inside the City of Rigby.</p>
+      <div class="cards">
+        <div class="card">
+          <h3>Labelle</h3>
+          <p>An unincorporated farming community a few minutes northeast of downtown Rigby, out among the fields and canals. Labelle shares Rigby&rsquo;s ZIP code, 83442, and its children attend Jefferson County School District 251 schools.</p>
+        </div>
+        <div class="card">
+          <h3>Annis, Garfield, Grant &amp; Clark</h3>
+          <p>Outlying unincorporated communities in the greater Rigby area, with Rigby addresses. Like Labelle, they are part of the Rigby community even though they sit outside the city limits.</p>
+        </div>
+        <div class="card">
+          <h3>Inside vs. outside the limits</h3>
+          <p><strong>Inside the city limits:</strong> city water, sewer, and garbage service from the City of Rigby.<br /><strong>Outside the limits:</strong> county services, and homes on a private well and septic system — still Rigby.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="history">
+      <h2 id="history">Birthplace of Television</h2>
+      <div class="feature">
+        <div>
+          <p>Founded in 1884 by Latter-day Saint settlers and incorporated in 1903, Rigby was named for William F. Rigby. It is the county seat of Jefferson County.</p>
+          <p>Philo T. Farnsworth&rsquo;s family moved to a ranch near Rigby when he was 12. He attended Rigby High School, and at 16 he drew his design for electronic television for his teacher.</p>
+          <p><a href="/history">Read the full history &rarr;</a></p>
+        </div>
+        <div class="card">
+          <h3><a href="https://visitidaho.org/things-to-do/museums/farnsworth-tv-pioneer-museum/" target="_blank" rel="noopener">Farnsworth TV &amp; Pioneer Museum</a></h3>
+          <p class="addr">118 W 1st S, Rigby, ID 83442<br />(208) 745-8423</p>
+          <p>Hours differ between listings — some say Wed–Sat 1–5pm, others Wed–Sat 1–4pm. <span class="verify">Hours: verify</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="schools">
+      <h2 id="schools">Schools</h2>
+      <p class="lede">Jefferson County School District 251 serves 6,591 students across 11 schools. District office: 3850 E 300 N, Rigby, ID 83442, (208) 745-6693.</p>
+      <div class="cards">
+        <div class="card"><h3><a href="https://www.google.com/maps/search/?api=1&amp;query=South+Fork+Elementary+327+N+4100+E+Rigby+ID+83442" target="_blank" rel="noopener">South Fork Elementary</a></h3><p>PK–5, 654 students. 327 N 4100 E, Rigby. Outside the city limits, still Rigby.</p></div>
+        <div class="card"><h3><a href="https://www.google.com/maps/search/?api=1&amp;query=Cottonwood+Elementary+3955+E+200+N+Rigby+ID+83442" target="_blank" rel="noopener">Cottonwood Elementary</a></h3><p>K–5, 682 students. 3955 E 200 N, Rigby.</p></div>
+        <div class="card"><h3><a href="https://www.google.com/maps/search/?api=1&amp;query=Rigby+Middle+School+290+N+3800+E+Rigby+ID+83442" target="_blank" rel="noopener">Rigby Middle School</a></h3><p>6–8, 938 students. 290 N 3800 E, Rigby.</p></div>
+        <div class="card"><h3><a href="https://www.google.com/maps/search/?api=1&amp;query=Farnsworth+Middle+School+305+N+3700+E+Rigby+ID+83442" target="_blank" rel="noopener">Farnsworth Middle School</a></h3><p>6–8, 611 students. 305 N 3700 E, Rigby.</p></div>
+        <div class="card"><h3><a href="https://www.google.com/maps/search/?api=1&amp;query=Rigby+High+School+3833+Rigby+High+Lane+Rigby+ID+83442" target="_blank" rel="noopener">Rigby High School</a></h3><p>9–12, 2,040 students. 3833 Rigby High Lane, Rigby.</p></div>
+        <div class="card"><h3><a href="https://www.google.com/maps/search/?api=1&amp;query=Alturas+Academy+North+522+Marsh+Way+Rigby+ID+83442" target="_blank" rel="noopener">Alturas Academy North</a></h3><p>K–8 charter, opened August 2026. 522 Marsh Way, Rigby.</p></div>
+      </div>
+      <p><a href="/schools">See all schools, with addresses and enrollment &rarr;</a></p>
+    </section>
+
+    <section aria-labelledby="directory">
+      <h2 id="directory">Around Town</h2>
+      <h3>Eat &amp; Drink</h3>
+      <div class="cards">
+        <div class="card"><h3><a href="https://www.rigbyspattyshack.com/" target="_blank" rel="noopener">Patty Shack</a></h3><p class="addr">113 N State Street, Rigby, ID 83442</p><p>Community posts praise the burgers and cite Folsom Farm Beef. <span class="verify">Hours: verify</span></p></div>
+        <div class="card"><h3><a href="https://www.lilmikesbbq.com/" target="_blank" rel="noopener">Lil&rsquo; Mike&rsquo;s Bar-B-Que</a></h3><p class="addr">Rigby, ID</p><p>Repeatedly recommended in community posts. <span class="verify">Hours: verify</span></p></div>
+        <div class="card"><h3><a href="https://www.lucysnypizza.com/location/rigby" target="_blank" rel="noopener">Lucy&rsquo;s Pizza</a></h3><p class="addr">Rigby, ID</p><p>Mentioned in community recommendations. <span class="verify">Hours: verify</span></p></div>
+      </div>
+      <h3>Things to Do</h3>
+      <div class="cards">
+        <div class="card"><h3><a href="https://www.google.com/maps/search/?api=1&amp;query=Rigby+Lake+490+N+4000+E+Rigby+ID+83442" target="_blank" rel="noopener">Rigby Lake</a></h3><p class="addr">490 N 4000 E, Rigby, ID 83442</p><p>Jefferson County Lake: about a 30-acre lake, sandy beaches, walking trails, and 50 campsites with water and electric. Season roughly May to mid-October.</p></div>
+        <div class="card"><h3><a href="https://visitidaho.org/things-to-do/museums/farnsworth-tv-pioneer-museum/" target="_blank" rel="noopener">Farnsworth TV &amp; Pioneer Museum</a></h3><p class="addr">118 W 1st S, Rigby, ID 83442</p><p>Television history and pioneer displays. <span class="verify">Hours: verify</span></p></div>
+      </div>
+      <h3>City &amp; Services</h3>
+      <div class="cards">
+        <div class="card"><h3><a href="https://cityofrigby.gov" target="_blank" rel="noopener">City Hall</a></h3><p class="addr">158 West Fremont Avenue, Rigby, ID 83442<br />(208) 745-8111</p></div>
+        <div class="card"><h3><a href="https://jeffersonsd251.org" target="_blank" rel="noopener">Jefferson County School District 251</a></h3><p class="addr">3850 E 300 N, Rigby, ID 83442<br />(208) 745-6693</p></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="news">
+      <h2 id="news">News &amp; Notices</h2>
+      <ul class="news-list">
+        {latestNews.map((post) => (
+          <li>
+            <h3><a href={`/news/${post.id.replace(/\.md$/, '')}/`}>{post.data.title}</a></h3>
+            <p class="news-meta">
+              {post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })} &middot; Source: {post.data.source}
+            </p>
+            <p>{post.data.description}</p>
+          </li>
+        ))}
+      </ul>
+      <p><a href="/news">All news &rarr;</a></p>
+    </section>
+
+    <section aria-labelledby="live-here">
+      <h2 id="live-here">Live Here</h2>
+      <p class="lede">City Hall is at 158 West Fremont Avenue, Rigby, ID 83442, (208) 745-8111. Mayor Nichole Weight. Inside the city limits you get city water, sewer, and garbage; outside the limits, county services and a private well and septic — still Rigby.</p>
+      <p><a href="/live-here">Living in Rigby and the greater Rigby area &rarr;</a></p>
+    </section>
+  </div>
+</Layout>

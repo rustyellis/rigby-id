@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#faf6ec"/>
+  <rect x="2" y="2" width="60" height="60" rx="10" fill="none" stroke="#1f4d3a" stroke-width="2"/>
+  <text x="32" y="47" font-family="Georgia, 'Iowan Old Style', 'Times New Roman', serif" font-size="42" font-weight="700" fill="#9a5b3f" text-anchor="middle">R</text>
+</svg>

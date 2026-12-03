@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Astro cache
+.astro/
+
+# macOS
+.DS_Store
+
+# Local env (none needed for this static site)
+.env

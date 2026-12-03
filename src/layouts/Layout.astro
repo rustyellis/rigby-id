@@ -1,0 +1,80 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const pageTitle = title === 'Rigby.id' ? title : `${title} | Rigby.id`;
+const current = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Rigby.id" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">Rigby<span>.id</span></a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="/" aria-current={current === '/' ? 'page' : undefined}>Home</a>
+          <a href="/history" aria-current={current === '/history' ? 'page' : undefined}>History</a>
+          <a href="/schools" aria-current={current === '/schools' ? 'page' : undefined}>Schools</a>
+          <a href="/eat-drink" aria-current={current === '/eat-drink' ? 'page' : undefined}>Eat &amp; Drink</a>
+          <a href="/things-to-do" aria-current={current === '/things-to-do' ? 'page' : undefined}>Things to Do</a>
+          <a href="/news" aria-current={current.startsWith('/news') ? 'page' : undefined}>News</a>
+          <a href="/live-here" aria-current={current === '/live-here' ? 'page' : undefined}>Live Here</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div>
+          <h3>Rigby.id</h3>
+          <p>A town guide for Rigby and the greater Rigby area, Jefferson County, Idaho.</p>
+          <p>Contact: <a href="mailto:admin@rigby.id">admin@rigby.id</a></p>
+        </div>
+        <div>
+          <h3>City of Rigby</h3>
+          <p>
+            City Hall, 158 West Fremont Avenue, Rigby, ID 83442<br />
+            (208) 745-8111 &middot; <a href="https://cityofrigby.gov">cityofrigby.gov</a>
+          </p>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <p>
+            <a href="/history">History</a> &middot; <a href="/schools">Schools</a> &middot;
+            <a href="/eat-drink">Eat &amp; Drink</a> &middot; <a href="/things-to-do">Things to Do</a> &middot;
+            <a href="/news">News</a> &middot; <a href="/live-here">Live Here</a>
+          </p>
+        </div>
+      </div>
+      <div class="wrap disclaimer">
+        <p>Rigby.id is an independent town guide, not the City of Rigby. Hours and details marked “verify” have not been confirmed directly — please check with the business or office before you go.</p>
+      </div>
+    </footer>
+  </body>
+</html>
