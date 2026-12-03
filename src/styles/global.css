@@ -219,3 +219,7 @@ article.news-post { max-width: 760px; }
 main { min-height: 55vh; }
 .page-head { padding: 36px 0 8px; }
 .page-head p { max-width: 720px; }
+
+.hours { font-size: 0.95rem; margin: 0.4em 0; }
+.hours b { font-weight: 700; }
+.reviews { font-size: 0.92rem; margin-top: 0.4em; }
