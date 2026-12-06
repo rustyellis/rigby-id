@@ -223,3 +223,27 @@ main { min-height: 55vh; }
 .hours { font-size: 0.95rem; margin: 0.4em 0; }
 .hours b { font-weight: 700; }
 .reviews { font-size: 0.92rem; margin-top: 0.4em; }
+
+/* ---------- Mobile: hero and header ---------- */
+@media (max-width: 700px) {
+  /* Header: one scrollable nav row instead of two wrapped rows */
+  .site-header .wrap { gap: 4px 16px; padding-top: 10px; padding-bottom: 8px; }
+  .brand { font-size: 1.45rem; }
+  .site-nav { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .site-nav::-webkit-scrollbar { display: none; }
+  .site-nav a { white-space: nowrap; }
+
+  /* Hero: text flows below the image instead of being absolutely
+     positioned over it. The old absolute layout was taller than the
+     image on a phone, so the top of the headline (and the eyebrow)
+     ran up underneath the sticky header and got cut off. */
+  .hero img { height: 220px; }
+  .hero-text {
+    position: static;
+    background: var(--green-dark);
+    padding: 24px 0 28px;
+  }
+  .hero-text h1 { font-size: 1.9rem; line-height: 1.15; }
+  .hero-text p { font-size: 1.05rem; }
+  .button { display: block; text-align: center; margin: 12px 0 0; }
+}
